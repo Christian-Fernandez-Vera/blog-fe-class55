@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 
 const navLinks = [
   {
@@ -25,7 +25,11 @@ export default function AppHeader() {
       <ul className="list-unstyled mb-0 gap-2 d-flex gap-3">
         {navLinks.map((item) => (
           <li key={item.label}>
-            <Link className="text-dark" to={item.path}>{item.label}</Link>
+            <NavLink 
+            // className="text-dark" 
+            className={({ isActive }) =>
+          `text-dark ${isActive ? 'fw-bold' : ''}`}
+            to={item.path}>{item.label}</NavLink>
           </li>
         ))}
       </ul>
