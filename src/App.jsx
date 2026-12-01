@@ -6,7 +6,7 @@ function App() {
     <>
 <h1> Bool Blog</h1>
     </>
-  )
+  );
 }
 
 export default App;
