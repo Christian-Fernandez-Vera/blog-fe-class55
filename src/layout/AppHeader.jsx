@@ -1,5 +1,20 @@
 import { Link } from "react-router";
 
+const navLinks = [
+  {
+    label: 'Home',
+    path: '/'
+  },
+  {
+    label: 'About',
+    path: '/about'
+  },
+  {
+    label: 'Blog',
+    path: '/blog'
+  }
+]
+
 export default function AppHeader() {
   return (
     <header>
@@ -8,15 +23,14 @@ export default function AppHeader() {
 
       {/* Menu navigazione */}
       <ul>
+        {navLinks.map((item) => (
+
+
         <li>
-          <Link href="/">Home</Link>
+          <Link to={item.path}>{item.label}</Link>
         </li>
-        <li>
-          <Link href="/about">About</Link>
-        </li>
-        <li>
-          <Link href="/blog">Blog</Link>
-        </li>
+        ))}        
+
       </ul>
     </header>
   );
