@@ -10,12 +10,11 @@ export default function BlogPage() {
       const response = await fetch('http://localhost:3000/posts');
 
       const data = await response.json();
-
       console.log(data);
     }
 
-    fetchPosts()
-  }, [])
+    fetchPosts();
+  }, []);
 
 
   return (

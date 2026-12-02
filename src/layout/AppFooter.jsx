@@ -1,12 +1,9 @@
-
 export default function AppFooter() {
   return (
-    <footer>
+    <footer className="p-4 text-center">
       <p>
-        <strong className="px-4 text-center">
-          Bool Blog
-        </strong> copy {new Date().getFullYear()}
+        <strong>Bool Blog</strong> copy {new Date().getFullYear()}
       </p>
     </footer>
-  )
+  );
 }
