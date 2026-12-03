@@ -10,20 +10,33 @@ export default function SinglePostPage() {
 
   const [post, setPost] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('')
 
   // preni dati dall api
   useEffect(() => {
     async function fetchPost() {
-      setIsLoading(true);
+      try {
+        setIsLoading(true);
 
-      await new Promise((res) => setTimeout(res, 2000));
+        // await new Promise((res) => setTimeout(res, 2000));
 
-      const response = await fetch(`${backendApi}posts/${id}`);
-      const data = await response.json();
-      console.log(data);
-      setPost(data);
-      setIsLoading(false);
+        const response = await fetch(`${backendApi}posts/${id}`);
+        console.log(response);
+        if (!response.ok) {
+          throw new Error("Error fetching data, please try later");
+        }
+
+        const data = await response.json();
+        console.log(data);
+        setPost(data);
+        setIsLoading(false);
+      } catch (e) {
+        console.log(e.message);
+      } finally {
+        setIsLoading(false);
+      }
     }
+
     fetchPost();
   }, [id]);
 
