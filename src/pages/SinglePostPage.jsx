@@ -3,15 +3,21 @@ import { useParams } from "react-router";
 import { backendApi } from "../libs/vars";
 import { useEffect } from "react";
 import { Pen } from "lucide-react";
+import Loader from "../components/ui/Loader";
 
 export default function SinglePostPage() {
   const { id } = useParams();
 
   const [post, setPost] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
 
   // preni dati dall api
   useEffect(() => {
     async function fetchPost() {
+      setIsLoading(true);
+
+      await new Promise((res) => setTimeout(res, 2000));
+
       const response = await fetch(`${backendApi}posts/${id}`);
       const data = await response.json();
       console.log(data);
@@ -22,6 +28,7 @@ export default function SinglePostPage() {
 
   return (
     <section className="container">
+      <Loader />
       {post !== null && (
         <>
           <h1> {post.title}</h1>
@@ -31,7 +38,8 @@ export default function SinglePostPage() {
             </span>
             <span>
               <Pen size={16} className="me-2" />
-              {new Date(post.createdAt).toLocaleDateString("it-IT")}</span>
+              {new Date(post.createdAt).toLocaleDateString("it-IT")}
+            </span>
           </div>
           <p>{post.content}</p>
         </>
