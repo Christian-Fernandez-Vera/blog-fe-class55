@@ -6,18 +6,20 @@ import { backendApi } from "../libs/vars";
 
 export default function BlogPage() {
   const [posts, setPosts] = useState([]);
+  const [isLoading, setisLoading] = useState(false);
 
   // fetch posts
   useEffect(() => {
     async function fetchPosts() {
+      setisLoading(true);
       // Simulazione di delay
-      await new Promise(res => setTimeout(res, 1000))
-
+      await new Promise(res => setTimeout(res, 2000));
       const response = await fetch(`${backendApi}posts`);
 
       const data = await response.json();
       console.log(data);
       setPosts(data);
+      setisLoading(false);
     }
 
     fetchPosts();
@@ -32,6 +34,8 @@ export default function BlogPage() {
         voluptate? Unde sapiente magnam nulla fugiat at, totam obcaecati
         repellat mollitia.
       </p>
+
+      {isLoading && <p>Loading...</p>}
 
       <div className="row row-cols-2 g-4 mb-5">
         {posts.map(post=> (
