@@ -32,6 +32,7 @@ export default function SinglePostPage() {
         setIsLoading(false);
       } catch (e) {
         console.log(e.message);
+        setError(e.message)
       } finally {
         setIsLoading(false);
       }
@@ -43,6 +44,9 @@ export default function SinglePostPage() {
   return (
     <section className="container">
       {isLoading && <Loader />}
+      {error !== '' && (
+        <p className="Alert">{error}</p>
+      ) }
       {post !== null && (
         <>
           <h1> {post.title}</h1>
