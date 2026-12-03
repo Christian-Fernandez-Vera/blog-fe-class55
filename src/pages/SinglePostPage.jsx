@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { Pen } from "lucide-react";
 import Loader from "../components/ui/Loader";
 import Alert from "../components/ui/Alert";
+import { FileWarning } from "lucide-react";
 
 export default function SinglePostPage() {
   const { id } = useParams();
@@ -45,7 +46,10 @@ export default function SinglePostPage() {
   return (
     <section className="container">
       {isLoading && <Loader />}
-      {error !== "" && <Alert type="danger">{error}</Alert>}
+      {error !== "" && <Alert type="danger">
+        
+        <FileWarning size={15} className="me-2" />
+        {error}</Alert>}
       {post !== null && (
         <>
           <h1> {post.title}</h1>
