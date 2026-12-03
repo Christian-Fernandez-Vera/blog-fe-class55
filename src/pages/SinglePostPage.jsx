@@ -22,13 +22,14 @@ export default function SinglePostPage() {
       const data = await response.json();
       console.log(data);
       setPost(data);
+      setIsLoading(false);
     }
     fetchPost();
   }, [id]);
 
   return (
     <section className="container">
-      <Loader />
+      {isLoading && <Loader />}
       {post !== null && (
         <>
           <h1> {post.title}</h1>
