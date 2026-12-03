@@ -60,7 +60,13 @@ export default function NewPostPage() {
             </div>
           </div>
         {/* Category */}
-
+            <div className="mb-3"></div>
+            <label htmlFor="category" className="form-label">Post category</label>
+            <select id="category" className="form-select">
+                <option value="1">One</option>
+                <option value="2">Two</option>
+                <option value="3">Three</option>
+            </select>
         {/* Submit btn */}
       </form>
     </section>
