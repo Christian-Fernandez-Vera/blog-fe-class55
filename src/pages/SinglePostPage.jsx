@@ -1,42 +1,41 @@
 import { useState } from "react";
-import { useParams } from "react-router"
+import { useParams } from "react-router";
 import { backendApi } from "../libs/vars";
 import { useEffect } from "react";
+import { Pen } from "lucide-react";
 
 export default function SinglePostPage() {
-  const {id} = useParams();
+  const { id } = useParams();
 
   const [post, setPost] = useState(null);
 
   // preni dati dall api
   useEffect(() => {
-  async function fetchPost() {
-     const response = await fetch(`${backendApi}posts/${id}`)
-     const data = await response.json();
-     console.log(data);
-     setPost(data);
-     
-     
-  }
-  fetchPost();
+    async function fetchPost() {
+      const response = await fetch(`${backendApi}posts/${id}`);
+      const data = await response.json();
+      console.log(data);
+      setPost(data);
+    }
+    fetchPost();
   }, [id]);
 
   return (
     <section className="container">
       {post !== null && (
         <>
-    <h1> {post.title}</h1>
-    <div>
-        <span>{ post.category}</span>
-
-    </div>
-        <p>{post.content}</p>     
+          <h1> {post.title}</h1>
+          <div className="d-flex gap-2 aling-items-center">
+            <span className="badge text-bg-info text-uppercase">
+              {post.category.name}
+            </span>
+            <span>
+              <Pen size={16} className="me-2" />
+              {new Date(post.createdAt).toLocaleDateString("it-IT")}</span>
+          </div>
+          <p>{post.content}</p>
         </>
-  
-      
       )}
-
     </section>
-
-  )
+  );
 }
