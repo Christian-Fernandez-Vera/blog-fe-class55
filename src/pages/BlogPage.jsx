@@ -14,7 +14,7 @@ export default function BlogPage() {
     async function fetchPosts() {
       setisLoading(true);
       // Simulazione di delay
-      await new Promise(res => setTimeout(res, 2000));
+      // await new Promise(res => setTimeout(res, 2000));
       const response = await fetch(`${backendApi}posts`);
 
       const data = await response.json();
@@ -46,7 +46,7 @@ export default function BlogPage() {
             <h3 className="h5">{post.title}</h3>
           </div>
           <card className="footer">
-            <Link to=""> 
+            <Link to={`/blog/${post.id}`}> 
             Read more
             <ArrowRight size={16} />
             </Link>
