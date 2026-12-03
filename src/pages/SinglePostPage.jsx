@@ -45,7 +45,7 @@ export default function SinglePostPage() {
   return (
     <section className="container">
       {isLoading && <Loader />}
-      {error !== "" && <Alert>{error}</Alert>}
+      {error !== "" && <Alert type="danger">{error}</Alert>}
       {post !== null && (
         <>
           <h1> {post.title}</h1>
