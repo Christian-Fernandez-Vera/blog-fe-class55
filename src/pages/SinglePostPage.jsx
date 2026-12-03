@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { backendApi } from "../libs/vars";
 import { useEffect } from "react";
 import { Pen } from "lucide-react";
@@ -9,6 +9,7 @@ import { FileWarning } from "lucide-react";
 
 export default function SinglePostPage() {
   const { id } = useParams();
+  const navigate = useNavigate();
 
   const [post, setPost] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -25,7 +26,12 @@ export default function SinglePostPage() {
         const response = await fetch(`${backendApi}posts/${id}`);
         console.log(response);
         if (!response.ok) {
-          throw new Error("Error fetching data, please try later");
+          if(response.status === 404 || response.status === 400) {
+            navigate('/404');
+          }else {
+              throw new Error("Error fetching data, please try later");     
+          }
+
         }
 
         const data = await response.json();
