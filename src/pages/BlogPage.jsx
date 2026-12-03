@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { useState } from "react";
 import { Link } from "react-router";
 import { backendApi } from "../libs/vars";
+import Loader from "../components/ui/Loader";
 
 export default function BlogPage() {
   const [posts, setPosts] = useState([]);
@@ -35,7 +36,7 @@ export default function BlogPage() {
         repellat mollitia.
       </p>
 
-      {isLoading && <p>Loading...</p>}
+      {isLoading && <Loader />}
 
       <div className="row row-cols-2 g-4 mb-5">
         {posts.map(post=> (
