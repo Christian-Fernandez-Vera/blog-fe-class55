@@ -5,6 +5,7 @@ import BlogPage from "./pages/BlogPage";
 import AppLayout from "./layout/AppLayout";
 import NotFound from "./pages/NotFound";
 import SinglePostPage from "./pages/SinglePostPage";
+import NewPostPage from "./pages/NewPostPage";
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:id" element={<SinglePostPage />} />
+          <Route path="/new-post" element={<NewPostPage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

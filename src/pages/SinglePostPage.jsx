@@ -28,6 +28,7 @@ export default function SinglePostPage() {
         if (!response.ok) {
           if(response.status === 404 || response.status === 400) {
             navigate('/404');
+            return;
           }else {
               throw new Error("Error fetching data, please try later");     
           }
@@ -47,7 +48,7 @@ export default function SinglePostPage() {
     }
 
     fetchPost();
-  }, [id]);
+  }, [id, navigate]);
 
   return (
     <section className="container">
@@ -59,7 +60,7 @@ export default function SinglePostPage() {
       {post !== null && (
         <>
           <h1> {post.title}</h1>
-          <div className="d-flex gap-2 aling-items-center">
+          <div className="d-flex gap-2 aling-items-center mb-3">
             <span className="badge text-bg-info text-uppercase">
               {post.category.name}
             </span>
