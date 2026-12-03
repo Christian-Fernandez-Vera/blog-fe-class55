@@ -1,5 +1,8 @@
+import { ArrowRight } from "lucide-react";
 import { useEffect } from "react";
 import { useState } from "react";
+import { Link } from "react-router";
+import { backendApi } from "../libs/vars";
 
 export default function BlogPage() {
   const [posts, setPosts] = useState([]);
@@ -7,7 +10,10 @@ export default function BlogPage() {
   // fetch posts
   useEffect(() => {
     async function fetchPosts() {
-      const response = await fetch("http://localhost:3000/posts");
+      // Simulazione di delay
+      await new Promise(res => setTimeout(res, 1000))
+
+      const response = await fetch(`${backendApi}posts`);
 
       const data = await response.json();
       console.log(data);
@@ -34,6 +40,12 @@ export default function BlogPage() {
           <div className="card-body">
             <h3 className="h5">{post.title}</h3>
           </div>
+          <card className="footer">
+            <Link to=""> 
+            Read more
+            <ArrowRight size={16} />
+            </Link>
+          </card>
           </div>
         </div>
 
