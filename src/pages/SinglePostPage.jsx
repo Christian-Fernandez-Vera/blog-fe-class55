@@ -4,13 +4,14 @@ import { backendApi } from "../libs/vars";
 import { useEffect } from "react";
 import { Pen } from "lucide-react";
 import Loader from "../components/ui/Loader";
+import Alert from "../components/ui/Alert";
 
 export default function SinglePostPage() {
   const { id } = useParams();
 
   const [post, setPost] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState('')
+  const [error, setError] = useState("");
 
   // preni dati dall api
   useEffect(() => {
@@ -32,7 +33,7 @@ export default function SinglePostPage() {
         setIsLoading(false);
       } catch (e) {
         console.log(e.message);
-        setError(e.message)
+        setError(e.message);
       } finally {
         setIsLoading(false);
       }
@@ -44,9 +45,7 @@ export default function SinglePostPage() {
   return (
     <section className="container">
       {isLoading && <Loader />}
-      {error !== '' && (
-        <p className="Alert">{error}</p>
-      ) }
+      {error !== "" && <Alert>{error}</Alert>}
       {post !== null && (
         <>
           <h1> {post.title}</h1>
