@@ -46,7 +46,19 @@ export default function NewPostPage() {
           ></textarea>
         </div>
         {/* Visibility */}
-
+          <div className="mb-3">
+            <div className="form-check">
+              <input 
+              type="checkbox" 
+              id='public'
+              className="form-check-input"
+              checked={fields.isPublic}
+              onChange={e => setFields(actual => ({...actual, isPublic: e.target.checked }))}
+              />
+              <label htmlFor="public">Make this post public</label>
+            
+            </div>
+          </div>
         {/* Category */}
 
         {/* Submit btn */}
