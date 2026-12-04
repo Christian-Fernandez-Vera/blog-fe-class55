@@ -25,7 +25,12 @@ export default function NewPostPage() {
 
   function handleSubmit(e) {
     e.preventDefault();
+
     console.log(fields);
+
+    // fetch POST
+
+    // reset dei campi
   }
 
   return (
