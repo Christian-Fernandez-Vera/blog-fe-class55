@@ -10,14 +10,14 @@ export default function NewPostPage() {
     categoryId: 0,
   });
 
-  const [categories, setCategories] = useState([])
+  const [categories, setCategories] = useState([]);
 
-  useEffect(() =>{
-    async function fetchCategories(){
+  useEffect(() => {
+    async function fetchCategories() {
       const response = await fetch(`${backendApi}categories`);
       const data = await response.json();
       console.log(data);
-      setCategories(data);      
+      setCategories(data);
     }
     fetchCategories();
   }, []);
@@ -60,27 +60,35 @@ export default function NewPostPage() {
           ></textarea>
         </div>
         {/* Visibility */}
-          <div className="mb-3">
-            <div className="form-check">
-              <input 
-              type="checkbox" 
-              id='public'
+        <div className="mb-3">
+          <div className="form-check">
+            <input
+              type="checkbox"
+              id="public"
               className="form-check-input"
               checked={fields.isPublic}
-              onChange={e => setFields(actual => ({...actual, isPublic: e.target.checked }))}
-              />
-              <label htmlFor="public">Make this post public</label>
-            
-            </div>
+              onChange={(e) =>
+                setFields((actual) => ({
+                  ...actual,
+                  isPublic: e.target.checked,
+                }))
+              }
+            />
+            <label htmlFor="public">Make this post public</label>
           </div>
+        </div>
         {/* Category */}
-            <div className="mb-3"></div>
-            <label htmlFor="category" className="form-label">Post category</label>
-            <select id="category" className="form-select">
-                <option value="1">One</option>
-                <option value="2">Two</option>
-                <option value="3">Three</option>
-            </select>
+        <div className="mb-3">
+          <label htmlFor="category" className="form-label">
+            Post category
+          </label>
+          <select id="category" className="form-select">
+            {categories.map((cat) => (
+              <option key={cat.id} value={cat.id}>{cat.name}</option>
+            ))}
+          </select>
+        </div>
+
         {/* Submit btn */}
       </form>
     </section>
