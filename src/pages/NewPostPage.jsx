@@ -18,6 +18,7 @@ export default function NewPostPage() {
       const data = await response.json();
       console.log(data);
       setCategories(data);
+      setFields(actual => ({...actual, categoryId: data[0].id}))
     }
     fetchCategories();
   }, []);
@@ -82,7 +83,10 @@ export default function NewPostPage() {
           <label htmlFor="category" className="form-label">
             Post category
           </label>
-          <select id="category" className="form-select">
+          <select id="category" className="form-select"
+            value={fields.categoryId}
+            onChange={ e => setFields(actual => ({...actual, categoryId: Number(e.target.value)}))}
+            >
             {categories.map((cat) => (
               <option key={cat.id} value={cat.id}>{cat.name}</option>
             ))}
