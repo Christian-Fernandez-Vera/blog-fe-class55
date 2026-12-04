@@ -1,4 +1,6 @@
+import { useEffect } from "react";
 import { useState } from "react";
+import { backendApi } from "../libs/vars";
 
 export default function NewPostPage() {
   const [fields, setFields] = useState({
@@ -7,6 +9,18 @@ export default function NewPostPage() {
     isPublic: false,
     categoryId: 0,
   });
+
+  const [categories, setCategories] = useState([])
+
+  useEffect(() =>{
+    async function fetchCategories(){
+      const response = await fetch(`${backendApi}categories`);
+      const data = await response.json();
+      console.log(data);
+      setCategories(data);      
+    }
+    fetchCategories();
+  }, []);
 
   return (
     <section className="container">
