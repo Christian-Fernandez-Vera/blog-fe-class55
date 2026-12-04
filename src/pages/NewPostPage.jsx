@@ -16,18 +16,23 @@ export default function NewPostPage() {
     async function fetchCategories() {
       const response = await fetch(`${backendApi}categories`);
       const data = await response.json();
-      console.log(data);
+      // console.log(data);
       setCategories(data);
       setFields(actual => ({...actual, categoryId: data[0].id}))
     }
     fetchCategories();
   }, []);
 
+  function handleSubmit(e) {
+    e.preventDefault();
+    console.log(fields);
+  }
+
   return (
     <section className="container">
       <h1> Create a new post</h1>
 
-      <form>
+      <form onSubmit={handleSubmit}>
         {/* Title */}
         <div className="mb-3">
           <label htmlFor="title" className="form-label">
@@ -79,7 +84,7 @@ export default function NewPostPage() {
           </div>
         </div>
         {/* Category */}
-        <div className="mb-3">
+        <div className="mb-4">
           <label htmlFor="category" className="form-label">
             Post category
           </label>
@@ -94,6 +99,7 @@ export default function NewPostPage() {
         </div>
 
         {/* Submit btn */}
+        <button type="submit" className="btn btn-info">Create post</button>
       </form>
     </section>
   );
