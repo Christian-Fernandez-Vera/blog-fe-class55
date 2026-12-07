@@ -6,6 +6,7 @@ import { Pen } from "lucide-react";
 import Loader from "../components/ui/Loader";
 import Alert from "../components/ui/Alert";
 import { FileWarning } from "lucide-react";
+import DeletePost from "../components/features/DeletePost";
 
 export default function SinglePostPage() {
   const { id } = useParams();
@@ -68,6 +69,7 @@ export default function SinglePostPage() {
               <Pen size={16} className="me-2" />
               {new Date(post.createdAt).toLocaleDateString("it-IT")}
             </span>
+            <DeletePost id={post.id} />
           </div>
           <p>{post.content}</p>
         </>
