@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router";
 import { backendApi } from "../../libs/vars";
+import { toast } from "react-toastify";
 
 export default function DeletePost({ id }) {
   const navigate = useNavigate()
@@ -19,10 +20,13 @@ export default function DeletePost({ id }) {
     })
 
     if (!response.ok) {
-      //validazioni
+      if(response.status === 404) {
+      toast.error('Post not found');
+      }
     }
 
     navigate('/blog')
+    toast.success('Post deleted successfully');
   }
 
   return (
