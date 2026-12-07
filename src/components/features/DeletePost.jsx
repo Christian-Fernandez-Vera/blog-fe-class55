@@ -1,5 +1,10 @@
+import { useNavigate } from "react-router";
+import { backendApi } from "../../libs/vars";
+
 export default function DeletePost({ id }) {
-  function handleDelete(e) {
+  const navigate = useNavigate()
+
+  async function handleDelete(e) {
     e.preventDefault();
 
     const hasAccepted = confirm("Are you sure want to delete htis post");
@@ -9,6 +14,15 @@ export default function DeletePost({ id }) {
 
     // Chiamata HTTP delete con id
     console.log("delete post", id);
+    const response = await fetch(`${backendApi}posts/${id}`, {
+      method: 'DELETE'
+    })
+
+    if (!response.ok) {
+      //validazioni
+    }
+    
+    navigate('/blog')
   }
 
   return (
