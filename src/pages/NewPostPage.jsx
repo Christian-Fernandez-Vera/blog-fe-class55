@@ -1,8 +1,11 @@
 import { useEffect } from "react";
 import { useState } from "react";
 import { backendApi } from "../libs/vars";
+import { useNavigate } from "react-router";
 
 export default function NewPostPage() {
+  const navigate = useNavigate();
+
   const [fields, setFields] = useState({
     title: "",
     content: "",
@@ -23,14 +26,23 @@ export default function NewPostPage() {
     fetchCategories();
   }, []);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
 
     console.log(fields);
 
     // fetch POST
-
+    const response = await fetch(`${backendApi}posts`, {
+      method: 'POST',
+      body: JSON.stringify(fields),
+      headers: {
+        'Content-Type': 'application/json',
+      }
+    });
+      
     // reset dei campi
+    const data = await response.json();
+    navigate(`/blog/${data.id}`); // Redirect alla pagina di dettaglio post
   }
 
   return (
