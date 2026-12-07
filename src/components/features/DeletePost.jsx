@@ -21,7 +21,7 @@ export default function DeletePost({ id }) {
     if (!response.ok) {
       //validazioni
     }
-    
+
     navigate('/blog')
   }
 
