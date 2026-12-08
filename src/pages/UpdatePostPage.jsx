@@ -8,7 +8,7 @@ export default function UpdatePostPage() {
     <section className="container">
       <h1>Update your post {id}</h1>
 
-      <PostForm />
+      <PostForm updateID={id} />
     </section>
   );
 }

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { backendApi } from "../../libs/vars";
 import { useNavigate } from "react-router";
 
-export default function PostForm() {
+export default function PostForm({ updateID }) {
   const navigate = useNavigate();
 
   const [fields, setFields] = useState({
@@ -21,10 +21,24 @@ export default function PostForm() {
       const data = await response.json();
       // console.log(data);
       setCategories(data);
-      setFields((actual) => ({ ...actual, categoryId: data[0].id }));
+
+      if (updateID) {
+        // fetch post da update
+        const response = await fetch(`${backendApi}posts/${updateID}`);
+        const data = await response.json();
+        console.log(data);
+        setFields({
+          title: data.title,
+          content: data.content,
+          isPublic: data.isPublic,
+          categoryId: data.category.id,
+        });
+      } else {
+        setFields((actual) => ({ ...actual, categoryId: data[0].id }));
+      }
     }
     fetchCategories();
-  }, []);
+  }, [updateID]);
 
   async function handleSubmit(e) {
     e.preventDefault();
