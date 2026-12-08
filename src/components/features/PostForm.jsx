@@ -16,7 +16,7 @@ export default function PostForm({ updateID }) {
   const [categories, setCategories] = useState([]);
 
   useEffect(() => {
-    async function fetchCategories() {
+    async function fetchData() {
       const response = await fetch(`${backendApi}categories`);
       const data = await response.json();
       // console.log(data);
@@ -37,17 +37,23 @@ export default function PostForm({ updateID }) {
         setFields((actual) => ({ ...actual, categoryId: data[0].id }));
       }
     }
-    fetchCategories();
+    fetchData();
   }, [updateID]);
 
   async function handleSubmit(e) {
     e.preventDefault();
 
-    console.log(fields);
+    // console.log(fields);
+
+    const callURL = updateID 
+    ? `${backendApi}posts/${updateID}` 
+    : `${backendApi}posts`;
+
+    const method = updateID ? 'PATCH' : 'POST'
 
     // fetch POST
-    const response = await fetch(`${backendApi}posts`, {
-      method: "POST",
+    const response = await fetch(callURL, {
+      method,
       body: JSON.stringify(fields),
       headers: {
         "Content-Type": "application/json",
