@@ -3,7 +3,7 @@ import { backendApi } from "../../libs/vars";
 import { toast } from "react-toastify";
 
 export default function DeletePost({ id }) {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   async function handleDelete(e) {
     e.preventDefault();
@@ -16,17 +16,17 @@ export default function DeletePost({ id }) {
     // Chiamata HTTP delete con id
     console.log("delete post", id);
     const response = await fetch(`${backendApi}posts/${id}`, {
-      method: 'DELETE'
-    })
+      method: "DELETE",
+    });
 
     if (!response.ok) {
-      if(response.status === 404) {
-      toast.error('Post not found');
+      if (response.status === 404) {
+        toast.error("Post not found");
       }
     }
 
-    navigate('/blog')
-    toast.success('Post deleted successfully');
+    navigate("/blog");
+    toast.success("Post deleted successfully");
   }
 
   return (

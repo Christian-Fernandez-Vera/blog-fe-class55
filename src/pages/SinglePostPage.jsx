@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 import { backendApi } from "../libs/vars";
 import { useEffect } from "react";
 import { Pen } from "lucide-react";
@@ -69,6 +69,7 @@ export default function SinglePostPage() {
               <Pen size={16} className="me-2" />
               {new Date(post.createdAt).toLocaleDateString("it-IT")}
             </span>
+            <Link className="btn btn-warning btn-sm" to={`/update-post/${id}`}>Edit post</Link>
             <DeletePost id={post.id} />
           </div>
           <p>{post.content}</p>
