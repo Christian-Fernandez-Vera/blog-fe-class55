@@ -11,6 +11,7 @@ export default function PostForm({ updateID }) {
     content: "",
     isPublic: false,
     categoryId: 0,
+    image: null,
   });
 
   const [categories, setCategories] = useState([]);
@@ -139,6 +140,27 @@ export default function PostForm({ updateID }) {
             </option>
           ))}
         </select>
+      </div>
+
+      {/* Image */}
+
+      <div className="mb-4">
+        <label htmlFor="image" className="form-label">
+          Post Image
+        </label>
+        <input 
+          type="file"
+          id='image'
+          className='form-control'
+          accept="image/*"
+          // Se si cambia file, viene selezionato solo il primo elemento(0)
+          onChange={(e) => setFields(actual => ({
+            ...actual,
+            image: e.target.files[0]
+          }))}
+
+        />
+
       </div>
 
       {/* Submit btn */}
