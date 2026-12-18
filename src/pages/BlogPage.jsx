@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { backendApi } from "../libs/vars";
 import Loader from "../components/ui/Loader";
+import placeholder from "../../src/assets/no-image.jpg";
 
 export default function BlogPage() {
   const [posts, setPosts] = useState([]);
@@ -39,23 +40,26 @@ export default function BlogPage() {
       {isLoading && <Loader />}
 
       <div className="row row-cols-2 g-4 mb-5">
-        {posts.map(post=> (
-        <div className="col" key={post.id}>
-          <div className="card h-100">
-          <div className="card-body">
-            <h3 className="h5">{post.title}</h3>
+        {posts.map((post) => (
+          <div className="col" key={post.id}>
+            <div className="card h-100">
+              <img
+                className="card-img-top"
+                src={post.image ? backendApi + post.image : placeholder}
+                alt={post.title}
+              />
+              <div className="card-body">
+                <h3 className="h5">{post.title}</h3>
+              </div>
+              <card className="footer">
+                <Link to={`/blog/${post.id}`}>
+                  Read more
+                  <ArrowRight size={16} />
+                </Link>
+              </card>
+            </div>
           </div>
-          <card className="footer">
-            <Link to={`/blog/${post.id}`}> 
-            Read more
-            <ArrowRight size={16} />
-            </Link>
-          </card>
-          </div>
-        </div>
-
         ))}
-
       </div>
     </section>
   );
