@@ -52,13 +52,23 @@ export default function PostForm({ updateID }) {
 
     const method = updateID ? 'PATCH' : 'POST'
 
+    // 1. variabile FormData() 'form-data'
+    const formData = new FormData();
+    
+    // 2. iterazione su fields
+    for (const key in fields) {
+      if (fields[key] !== null) {
+    formData.append(key, fields[key]) 
+      }          
+    }
+
+
+
+
     // fetch POST
     const response = await fetch(callURL, {
       method,
-      body: JSON.stringify(fields),
-      headers: {
-        "Content-Type": "application/json",
-      },
+      body: formData,
     });
 
     // reset dei campi
