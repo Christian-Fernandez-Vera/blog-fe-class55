@@ -15,6 +15,7 @@ export default function PostForm({ updateID }) {
   });
 
   const [categories, setCategories] = useState([]);
+  const [actualImage, setActualImage] = useState(null);
 
   useEffect(() => {
     async function fetchData() {
@@ -34,6 +35,8 @@ export default function PostForm({ updateID }) {
           isPublic: data.isPublic,
           categoryId: data.category.id,
         });
+
+        setActualImage(data.image);
       } else {
         setFields((actual) => ({ ...actual, categoryId: data[0].id }));
       }
@@ -46,24 +49,21 @@ export default function PostForm({ updateID }) {
 
     // console.log(fields);
 
-    const callURL = updateID 
-    ? `${backendApi}posts/${updateID}` 
-    : `${backendApi}posts`;
+    const callURL = updateID
+      ? `${backendApi}posts/${updateID}`
+      : `${backendApi}posts`;
 
-    const method = updateID ? 'PATCH' : 'POST'
+    const method = updateID ? "PATCH" : "POST";
 
     // 1. variabile FormData() 'form-data'
     const formData = new FormData();
-    
+
     // 2. iterazione su fields
     for (const key in fields) {
       if (fields[key] !== null) {
-    formData.append(key, fields[key]) 
-      }          
+        formData.append(key, fields[key]);
+      }
     }
-
-
-
 
     // fetch POST
     const response = await fetch(callURL, {
@@ -158,19 +158,28 @@ export default function PostForm({ updateID }) {
         <label htmlFor="image" className="form-label">
           Post Image
         </label>
-        <input 
-          type="file"
-          id='image'
-          className='form-control'
-          accept="image/*"
-          // Se si cambia file, viene selezionato solo il primo elemento(0)
-          onChange={(e) => setFields(actual => ({
-            ...actual,
-            image: e.target.files[0]
-          }))}
-
-        />
-
+        <div className="d-flex gap-4 align-items-center">
+          {updateID && actualImage && (
+            <img
+              src={backendApi + actualImage}
+              alt={fields.title}
+              width={150}
+            />
+          )}
+          <input
+            type="file"
+            id="image"
+            className="form-control"
+            accept="image/*"
+            // Se si cambia file, viene selezionato solo il primo elemento(0)
+            onChange={(e) =>
+              setFields((actual) => ({
+                ...actual,
+                image: e.target.files[0],
+              }))
+            }
+          />
+        </div>
       </div>
 
       {/* Submit btn */}
