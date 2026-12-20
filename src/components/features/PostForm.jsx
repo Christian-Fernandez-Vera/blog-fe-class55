@@ -184,7 +184,7 @@ export default function PostForm({ updateID }) {
 
       {/* Submit btn */}
       <button type="submit" className="btn btn-info">
-        Create post
+        {updateID ? "Update" : "Create"} post
       </button>
     </form>
   );
